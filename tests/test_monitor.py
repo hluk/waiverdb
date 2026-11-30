@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0+
 
 import os
+from importlib import reload
 
 import pytest
 import requests
-from six.moves import reload_module
 
 import waiverdb.monitor
 
@@ -42,7 +42,7 @@ def test_standalone_metrics_server_disabled_by_default():
 
 def test_standalone_metrics_server():
     os.environ['MONITOR_STANDALONE_METRICS_SERVER_ENABLE'] = 'true'
-    reload_module(waiverdb.monitor)
+    reload(waiverdb.monitor)
 
     r = requests.get('http://127.0.0.1:10040/metrics')
 
